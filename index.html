@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Encontre os melhores lançamentos imobiliários de alto padrão. Projetos exclusivos em áreas nobres com design moderno e sofisticado.">
+    <title>imoBILIARIA | Lançamentos Imobiliários de Alto Padrão</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         Header / Navigation (#main-header)
+         ========================================== -->
+    <header id="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo" id="header-logo">
+                <span>imo</span>BILIARIA
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="header-nav-menu">
+                    <li><a href="index.html" class="active" id="nav-link-home">Home</a></li>
+                    <li><a href="imoveis.html" id="nav-link-imoveis">Imóveis</a></li>
+                    <li><a href="#about-us" id="nav-link-about">Sobre Nós</a></li>
+                    <li><a href="#why-us" id="nav-link-why">Diferenciais</a></li>
+                    <li><a href="#contact-form-section" id="nav-link-contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#contact-form-section" class="btn btn-primary" id="header-cta-btn">Falar com Especialista</a>
+            </div>
+
+            <button class="menu-toggle" id="header-menu-toggle" aria-label="Abrir Menu">&#x2630;</button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         Hero Section (#hero-section)
+         ========================================== -->
+    <section id="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>O endereço do seu próximo <span class="highlight-blue">capítulo de luxo</span></h1>
+                <p>Curadoria exclusiva dos mais sofisticados lançamentos imobiliários. Design arrojado, acabamentos nobres e localizações privilegiadas para quem exige o extraordinário.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>100%<span>+</span></h3>
+                        <p>Lançamentos Exclusivos</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>R$ 2B<span>+</span></h3>
+                        <p>Sob gestão de vendas</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>15<span>+</span></h3>
+                        <p>Anos de Excelência</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Edifício Moderno de Luxo">
+                </div>
+                <div class="hero-badge">
+                    <div class="hero-badge-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="hero-badge-text">
+                        <h4>Cobalt Tower</h4>
+                        <p>Breve lançamento no Itaim</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Filtros Rápidos (#quick-filters)
+         ========================================== -->
+    <section id="quick-filters" class="container">
+        <div class="filter-bar">
+            <form class="filter-form" id="home-filter-form">
+                <div class="filter-group">
+                    <label for="home-filter-tipo">Tipo de Imóvel</label>
+                    <select id="home-filter-tipo" name="tipo">
+                        <option value="">Todos os Tipos</option>
+                        <option value="apartamento">Apartamento</option>
+                        <option value="casa">Casa</option>
+                        <option value="cobertura">Cobertura</option>
+                        <option value="outros">Lotes / Outros</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="home-filter-status">Fase da Obra</label>
+                    <select id="home-filter-status" name="status">
+                        <option value="">Qualquer Fase</option>
+                        <option value="lancamento">Breve Lançamento</option>
+                        <option value="obras">Em Obras</option>
+                        <option value="pronto">Pronto para Morar</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="home-filter-cidade">Cidade</label>
+                    <select id="home-filter-cidade" name="cidade">
+                        <option value="">Todas as Cidades</option>
+                        <option value="São Paulo">São Paulo</option>
+                        <option value="Barueri">Alphaville (Barueri)</option>
+                        <option value="Rio de Janeiro">Rio de Janeiro</option>
+                        <option value="Campinas">Campinas</option>
+                        <option value="Curitiba">Curitiba</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="home-filter-preco">Preço Máximo</label>
+                    <select id="home-filter-preco" name="preco">
+                        <option value="">Qualquer Preço</option>
+                        <option value="500000">Até R$ 500 mil</option>
+                        <option value="1000000">Até R$ 1 milhão</option>
+                        <option value="2000000">Até R$ 2 milhões</option>
+                        <option value="3000000">Até R$ 3 milhões</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" id="btn-search-home">
+                    Buscar Imóveis
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Lançamentos em Destaque (#featured-launches)
+         ========================================== -->
+    <section id="featured-launches" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lançamentos em <span class="highlight-blue">Destaque</span></h2>
+                <p>Conheça os projetos icônicos selecionados que definem o novo padrão de sofisticação e conforto urbano.</p>
+            </div>
+            
+            <div class="property-grid" id="home-featured-grid">
+                <!-- Inserido dinamicamente via JS -->
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="imoveis.html" class="btn btn-secondary" id="btn-view-all">Ver Todos os Imóveis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Sobre Nós (#about-us)
+         ========================================== -->
+    <section id="about-us" class="section-padding">
+        <div class="container about-grid">
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Interior Sofisticado" class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=400&q=80" alt="Recepção Executiva" class="about-img-sub">
+            </div>
+            <div class="about-content">
+                <h2>Moldamos o futuro do mercado de <span class="highlight-blue">alto padrão</span></h2>
+                <p>Nascemos com a premissa de entregar mais que metros quadrados: conectamos famílias exigentes aos projetos mais disruptivos da arquitetura contemporânea brasileira.</p>
+                <p>Utilizamos tecnologia moderna, assessoria jurídica robusta e uma rede seleta de incorporadores parceiros para garantir transações seguras e investimentos com alto potencial de valorização.</p>
+                
+                <div class="about-features">
+                    <div class="about-feature-item">
+                        <div class="about-feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <div class="about-feature-text">
+                            <h4>Segurança Jurídica</h4>
+                            <p>Análise preventiva minuciosa em todas as etapas comerciais.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature-item">
+                        <div class="about-feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="about-feature-text">
+                            <h4>Curadoria Ágil</h4>
+                            <p>Seleção premium baseada no perfil e preferências do cliente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Por que escolher a Imobiliária (#why-us)
+         ========================================== -->
+    <section id="why-us" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Por que a <span class="highlight-blue">imoBILIARIA</span>?</h2>
+                <p>Oferecemos diferenciais exclusivos que otimizam a sua experiência de busca, aquisição e investimento.</p>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon><line x1="12" y1="22" x2="12" y2="15.5"></line><polyline points="22 8.5 12 15.5 2 8.5"></polyline><polyline points="2 15.5 12 8.5 22 15.5"></polyline><line x1="12" y1="2" x2="12" y2="8.5"></line></svg>
+                    </div>
+                    <h3>Inteligência de Mercado</h3>
+                    <p>Relatórios precisos sobre regiões com maior taxa de valorização e tendências de novos lançamentos antes do mercado geral.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Atendimento Privado</h3>
+                    <p>Corretores especializados no segmento de altíssimo padrão com atendimento bilíngue e total discrição em todas as etapas.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                    </div>
+                    <h3>Acesso First Look</h3>
+                    <p>Prioridade em reservas e condições de pré-lançamento com as principais construtoras do país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Depoimentos / Clientes (#testimonials)
+         ========================================== -->
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que dizem nossos <span class="highlight-blue">Clientes</span></h2>
+                <p>A satisfação de investidores e famílias exigentes é o nosso melhor portfólio de resultados.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"A assessoria no pré-lançamento do Cobalt Tower foi fantástica. Conseguimos a melhor unidade no rooftop graças ao relacionamento e agilidade da imobiliária."</p>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Cliente" class="client-avatar">
+                        <div class="client-meta">
+                            <h4>Maurício Junqueira</h4>
+                            <span>Investidor Imobiliário</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Atendimento excelente e personalizado. Entenderam perfeitamente o nosso estilo de vida e apresentaram apenas opções cirúrgicas. Recomendo muito."</p>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Cliente" class="client-avatar">
+                        <div class="client-meta">
+                            <h4>Camila K. Vasconcellos</h4>
+                            <span>Arquiteta e Cliente</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"A equipe cuidou de toda a papelada legal e complexidades jurídicas com maestria. A segurança que senti durante a compra de nossa mansão em Alphaville foi inigualável."</p>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Cliente" class="client-avatar">
+                        <div class="client-meta">
+                            <h4>Roberto Alencar</h4>
+                            <span>Diretor de Tecnologia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Formulário de Contato / Leads (#contact-form-section)
+         ========================================== -->
+    <section id="contact-form-section" class="section-padding">
+        <div class="container contact-grid">
+            <div class="contact-info-panel">
+                <h3>Agende uma <span class="highlight-blue">visita exclusiva</span></h3>
+                <p>Nossa equipe de consultores especializados está de prontidão para desenhar o seu próximo investimento imobiliário sob medida.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Telefone e WhatsApp</h4>
+                            <p>+55 (11) 99999-8888</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>E-mail</h4>
+                            <p>contato@cobaltgraphite.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Escritório Principal</h4>
+                            <p>Av. Faria Lima, 4500 - São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-panel">
+                <form class="contact-form" id="main-contact-form">
+                    <div class="form-group">
+                        <label for="form-nome">Seu Nome *</label>
+                        <input type="text" id="form-nome" name="nome" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-email">E-mail Corporativo *</label>
+                        <input type="email" id="form-email" name="email" placeholder="nome@empresa.com" required>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="form-telefone">Telefone / WhatsApp *</label>
+                        <input type="tel" id="form-telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="form-interesse">Qual tipo de lançamento mais lhe atrai?</label>
+                        <select id="form-interesse" name="interesse">
+                            <option value="apartamento">Apartamentos de Luxo</option>
+                            <option value="casa">Casas / Mansões em Condomínio</option>
+                            <option value="cobertura">Coberturas Exclusivas</option>
+                            <option value="outros">Lotes e Áreas Nobres</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="form-mensagem">Como podemos ajudar? *</label>
+                        <textarea id="form-mensagem" name="mensagem" placeholder="Descreva brevemente o seu interesse ou perfil de investimento" required></textarea>
+                    </div>
+                    <div class="form-full-width" style="margin-top: 10px;">
+                        <button type="submit" class="btn btn-primary" id="btn-submit-contact" style="width: 100%;">Solicitar Contato Exclusivo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Rodapé (#footer-section)
+         ========================================== -->
+    <footer id="footer-section">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="index.html" class="logo" style="font-size: 1.3rem;">
+                    <span>imo</span>BILIARIA
+                </a>
+                <p>Excelência e inovação no mercado imobiliário premium. Focados no seu conforto e na valorização de ativos sofisticados.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menu Rápido</h4>
+                <ul>
+                    <li><a href="index.html">Página Inicial</a></li>
+                    <li><a href="imoveis.html">Todos os Imóveis</a></li>
+                    <li><a href="#about-us">Sobre Nós</a></li>
+                    <li><a href="#contact-form-section">Fale Conosco</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Tipos de Imóveis</h4>
+                <ul>
+                    <li><a href="imoveis.html?tipo=apartamento">Apartamentos</a></li>
+                    <li><a href="imoveis.html?tipo=casa">Casas</a></li>
+                    <li><a href="imoveis.html?tipo=cobertura">Coberturas</a></li>
+                    <li><a href="imoveis.html?tipo=outros">Lotes / Terrenos</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Assine a Newsletter</h4>
+                <p>Receba em primeira mão oportunidades em pré-lançamento fechado.</p>
+                <form class="newsletter-form" id="newsletter-footer-form">
+                    <input type="email" placeholder="Seu e-mail premium" aria-label="E-mail para Newsletter" required>
+                    <button type="submit" aria-label="Enviar">&#x27A4;</button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 imoBILIARIA. Todos os direitos reservados. CRECI J-99999.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                <a href="#" class="social-icon" aria-label="LinkedIn">LN</a>
+                <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         Modal de Detalhes do Imóvel (.modal-overlay)
+         ========================================== -->
+    <div class="modal-overlay">
+        <div class="modal-container">
+            <!-- Renderizado dinamicamente via app.js -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

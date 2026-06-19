@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Navegue pela nossa lista completa de imóveis de luxo e lançamentos imobiliários de alto padrão.">
+    <title>imoBILIARIA | Todos os Imóveis</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         Header / Navigation (#main-header)
+         ========================================== -->
+    <header id="main-header" class="scrolled">
+        <div class="container nav-container" style="height: 60px;">
+            <a href="index.html" class="logo" id="header-logo">
+                <span>imo</span>BILIARIA
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="header-nav-menu">
+                    <li><a href="index.html" id="nav-link-home">Home</a></li>
+                    <li><a href="imoveis.html" class="active" id="nav-link-imoveis">Imóveis</a></li>
+                    <li><a href="index.html#about-us" id="nav-link-about">Sobre Nós</a></li>
+                    <li><a href="index.html#why-us" id="nav-link-why">Diferenciais</a></li>
+                    <li><a href="#contact-form-section" id="nav-link-contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#contact-form-section" class="btn btn-primary" id="header-cta-btn">Falar com Especialista</a>
+            </div>
+
+            <button class="menu-toggle" id="header-menu-toggle" aria-label="Abrir Menu">&#x2630;</button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         Listing Layout (#listing-layout)
+         ========================================== -->
+    <main id="listing-layout" class="container">
+        <div class="listing-grid">
+            
+            <!-- Barra Lateral / Filtros Avançados (#filters-sidebar) -->
+            <aside class="sidebar-filters" id="filters-sidebar">
+                <h3 class="sidebar-title">Filtrar Imóveis</h3>
+                
+                <div class="sidebar-filter-group">
+                    <label for="sidebar-tipo">Tipo</label>
+                    <select id="sidebar-tipo">
+                        <option value="">Todos os Tipos</option>
+                        <option value="apartamento">Apartamento</option>
+                        <option value="casa">Casa</option>
+                        <option value="cobertura">Cobertura</option>
+                        <option value="outros">Lotes / Outros</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-filter-group">
+                    <label for="sidebar-status">Fase da Obra</label>
+                    <select id="sidebar-status">
+                        <option value="">Qualquer Fase</option>
+                        <option value="lancamento">Breve Lançamento</option>
+                        <option value="obras">Em Obras</option>
+                        <option value="pronto">Pronto para Morar</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-filter-group">
+                    <label for="sidebar-cidade">Cidade</label>
+                    <select id="sidebar-cidade">
+                        <option value="">Todas as Cidades</option>
+                        <option value="São Paulo">São Paulo</option>
+                        <option value="Barueri">Alphaville (Barueri)</option>
+                        <option value="Rio de Janeiro">Rio de Janeiro</option>
+                        <option value="Campinas">Campinas</option>
+                        <option value="Curitiba">Curitiba</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-filter-group">
+                    <label for="sidebar-preco">Preço Máximo</label>
+                    <input type="range" id="sidebar-preco" min="300000" max="4000000" step="50000" value="4000000">
+                    <div class="range-values">
+                        <span>R$ 300 mil</span>
+                        <span id="price-value" style="font-weight: 600; color: var(--accent);">Qualquer valor</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Lista de Imóveis e Ordenação -->
+            <section>
+                <div class="listing-content-header">
+                    <div class="listing-results-count" id="results-count">Carregando resultados...</div>
+                    <div class="listing-sort">
+                        <select id="sort-by" aria-label="Ordenar Imóveis">
+                            <option value="">Ordenar por</option>
+                            <option value="preco-asc">Menor Preço</option>
+                            <option value="preco-desc">Maior Preço</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Grid de Imóveis (#properties-grid) -->
+                <div class="property-grid" id="properties-grid">
+                    <!-- Inserido dinamicamente via JS -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==========================================
+         Formulário de Contato / Leads (#contact-form-section)
+         ========================================== -->
+    <section id="contact-form-section" class="section-padding" style="background: var(--bg-card); border-top: 1px solid var(--border);">
+        <div class="container contact-grid">
+            <div class="contact-info-panel" style="background: var(--bg-dark);">
+                <h3>Fale com um <span class="highlight-blue">Especialista</span></h3>
+                <p>Caso tenha dúvidas ou queira agendar uma visita privada em qualquer um dos imóveis listados, preencha o formulário ao lado e entraremos em contato prontamente.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Telefone e WhatsApp</h4>
+                            <p>+55 (11) 99999-8888</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>E-mail</h4>
+                            <p>contato@cobaltgraphite.com.br</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-panel" style="background: var(--bg-dark);">
+                <form class="contact-form" id="listing-contact-form">
+                    <div class="form-group">
+                        <label for="form-nome">Seu Nome *</label>
+                        <input type="text" id="form-nome" name="nome" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-email">E-mail Corporativo *</label>
+                        <input type="email" id="form-email" name="email" placeholder="nome@empresa.com" required>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="form-telefone">Telefone / WhatsApp *</label>
+                        <input type="tel" id="form-telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="form-interesse">Qual tipo de lançamento mais lhe atrai?</label>
+                        <select id="form-interesse" name="interesse">
+                            <option value="apartamento">Apartamentos de Luxo</option>
+                            <option value="casa">Casas / Mansões em Condomínio</option>
+                            <option value="cobertura">Coberturas Exclusivas</option>
+                            <option value="outros">Lotes e Áreas Nobres</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-full-width">
+                        <label for="form-mensagem">Como podemos ajudar? *</label>
+                        <textarea id="form-mensagem" name="mensagem" placeholder="Estou interessado em obter mais informações..." required></textarea>
+                    </div>
+                    <div class="form-full-width" style="margin-top: 10px;">
+                        <button type="submit" class="btn btn-primary" id="btn-submit-contact" style="width: 100%;">Solicitar Contato Exclusivo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Rodapé (#footer-section)
+         ========================================== -->
+    <footer id="footer-section">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="index.html" class="logo" style="font-size: 1.3rem;">
+                    <span>imo</span>BILIARIA
+                </a>
+                <p>Excelência e inovação no mercado imobiliário premium. Focados no seu conforto e na valorização de ativos sofisticados.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menu Rápido</h4>
+                <ul>
+                    <li><a href="index.html">Página Inicial</a></li>
+                    <li><a href="imoveis.html">Todos os Imóveis</a></li>
+                    <li><a href="index.html#about-us">Sobre Nós</a></li>
+                    <li><a href="#contact-form-section">Fale Conosco</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Tipos de Imóveis</h4>
+                <ul>
+                    <li><a href="imoveis.html?tipo=apartamento">Apartamentos</a></li>
+                    <li><a href="imoveis.html?tipo=casa">Casas</a></li>
+                    <li><a href="imoveis.html?tipo=cobertura">Coberturas</a></li>
+                    <li><a href="imoveis.html?tipo=outros">Lotes / Terrenos</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Assine a Newsletter</h4>
+                <p>Receba em primeira mão oportunidades em pré-lançamento fechado.</p>
+                <form class="newsletter-form" id="newsletter-footer-form">
+                    <input type="email" placeholder="Seu e-mail premium" aria-label="E-mail para Newsletter" required>
+                    <button type="submit" aria-label="Enviar">&#x27A4;</button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 imoBILIARIA. Todos os direitos reservados. CRECI J-99999.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                <a href="#" class="social-icon" aria-label="LinkedIn">LN</a>
+                <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         Modal de Detalhes do Imóvel (.modal-overlay)
+         ========================================== -->
+    <div class="modal-overlay">
+        <div class="modal-container">
+            <!-- Renderizado dinamicamente via app.js -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
