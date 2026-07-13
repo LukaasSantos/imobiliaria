@@ -104,8 +104,16 @@
                 </div>
 
                 <!-- Grid de Imóveis (#properties-grid) -->
-                <div class="property-grid" id="properties-grid">
-                    <!-- Inserido dinamicamente via JS -->
+                <div class="property-carousel-wrapper">
+                    <button class="property-carousel-btn prev" id="btn-listing-prev" aria-label="Anterior">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <div class="property-grid" id="properties-grid">
+                        <!-- Inserido dinamicamente via JS -->
+                    </div>
+                    <button class="property-carousel-btn next" id="btn-listing-next" aria-label="Próximo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
                 </div>
             </section>
 

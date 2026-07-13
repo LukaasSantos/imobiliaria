@@ -38,6 +38,7 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
+    zoom: 0.9;
 }
 
 /* Custom Scrollbar */
@@ -455,11 +456,63 @@ a {
     box-shadow: 0 0 10px var(--accent-glow);
 }
 
-/* Property Grid & Cards */
+/* Property Grid & Cards & Carousel */
+.property-carousel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.property-carousel-btn {
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    background: rgba(24, 24, 28, 0.9);
+    border: 1px solid var(--border);
+    color: var(--white);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    z-index: 10;
+    box-shadow: var(--shadow-md);
+}
+
+.property-carousel-btn:hover {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: var(--white);
+}
+
+.property-carousel-btn.prev {
+    left: -22px;
+}
+
+.property-carousel-btn.next {
+    right: -22px;
+}
+
+@media (max-width: 1024px) {
+    .property-carousel-btn {
+        display: none;
+    }
+}
+
 .property-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 32px;
+    display: flex;
+    overflow-x: auto;
+    gap: 24px;
+    padding: 12px 4px 20px 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+}
+
+.property-grid::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Webkit */
 }
 
 .property-card {
@@ -470,6 +523,10 @@ a {
     transition: var(--transition);
     display: flex;
     flex-direction: column;
+    width: 300px;
+    max-width: 85vw;
+    flex-shrink: 0;
+    scroll-snap-align: start;
 }
 
 .property-card:hover {
@@ -543,7 +600,7 @@ a {
 }
 
 .property-content {
-    padding: 24px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;

@@ -156,6 +156,7 @@ async function loadHomeProperties() {
         }
 
         featuredGrid.innerHTML = featured.map(createPropertyCard).join('');
+        initCarousel("home-featured-grid", "btn-featured-prev", "btn-featured-next");
     } catch (error) {
         featuredGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--accent);">Erro ao carregar os dados dos imóveis.</p>`;
     }
@@ -240,6 +241,7 @@ async function loadListingProperties() {
         }
 
         applySidebarFilters();
+        initCarousel("properties-grid", "btn-listing-prev", "btn-listing-next");
     } catch (error) {
         listingGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--accent);">Erro ao obter a listagem de imóveis.</p>`;
     }
@@ -490,3 +492,65 @@ function showToast(message) {
 }
 
 window.contactAboutProperty = contactAboutProperty;
+
+/* ==========================================================================
+   Helper para Carrossel de Imóveis
+   ========================================================================== */
+function initCarousel(gridId, prevBtnId, nextBtnId) {
+    const grid = document.getElementById(gridId);
+    const prevBtn = document.getElementById(prevBtnId);
+    const nextBtn = document.getElementById(nextBtnId);
+
+    if (!grid || !prevBtn || !nextBtn) return;
+
+    const getScrollAmount = () => {
+        const firstCard = grid.querySelector('.property-card');
+        if (firstCard) {
+            return firstCard.offsetWidth + 24; // card width + gap
+        }
+        return 384;
+    };
+
+    prevBtn.addEventListener("click", () => {
+        grid.scrollBy({
+            left: -getScrollAmount(),
+            behavior: "smooth"
+        });
+    });
+
+    nextBtn.addEventListener("click", () => {
+        grid.scrollBy({
+            left: getScrollAmount(),
+            behavior: "smooth"
+        });
+    });
+
+    const toggleButtons = () => {
+        const isScrollable = grid.scrollWidth > grid.clientWidth;
+        if (!isScrollable) {
+            prevBtn.style.opacity = "0";
+            prevBtn.style.pointerEvents = "none";
+            nextBtn.style.opacity = "0";
+            nextBtn.style.pointerEvents = "none";
+            return;
+        }
+
+        const isAtStart = grid.scrollLeft <= 5;
+        const isAtEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 5;
+
+        prevBtn.style.opacity = isAtStart ? "0.3" : "1";
+        prevBtn.style.pointerEvents = isAtStart ? "none" : "auto";
+
+        nextBtn.style.opacity = isAtEnd ? "0.3" : "1";
+        nextBtn.style.pointerEvents = isAtEnd ? "none" : "auto";
+    };
+
+    // Atualizar botões no scroll, resize e quando novos cards são injetados/filtrados
+    grid.addEventListener("scroll", toggleButtons);
+    window.addEventListener("resize", toggleButtons);
+
+    const observer = new MutationObserver(toggleButtons);
+    observer.observe(grid, { childList: true });
+
+    setTimeout(toggleButtons, 150);
+}
