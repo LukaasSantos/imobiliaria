@@ -241,7 +241,6 @@ async function loadListingProperties() {
         }
 
         applySidebarFilters();
-        initCarousel("properties-grid", "btn-listing-prev", "btn-listing-next");
     } catch (error) {
         listingGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--accent);">Erro ao obter a listagem de imóveis.</p>`;
     }

@@ -1095,6 +1095,27 @@ a {
     font-size: 0.9rem;
 }
 
+/* Full Catalog Grid */
+.properties-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+    width: 100%;
+}
+
+.properties-catalog-grid .property-card {
+    width: 100%;
+    max-width: 100%;
+    flex-shrink: initial;
+    scroll-snap-align: initial;
+}
+
+@media (max-width: 640px) {
+    .properties-catalog-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Modals / Property Details */
 .modal-overlay {
     position: fixed;
